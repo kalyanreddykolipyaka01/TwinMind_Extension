@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TwinMind Transcriber</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>TwinMind Transcriber</h1>
+    <div class="status">
+      <span id="recording-indicator" class="dot"></span>
+      <span id="status-text">Idle</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button id="start-btn">Start</button>
+      <button id="pause-btn" disabled>Pause</button>
+      <button id="resume-btn" disabled>Resume</button>
+      <button id="stop-btn" disabled>Stop</button>
+    </div>
+
+    <div class="grid">
+      <label class="small">Mode
+        <select id="mode">
+          <option value="stream">Streaming (Deepgram)</option>
+          <option value="chunk">Chunked (Backend → Whisper)</option>
+        </select>
+      </label>
+      <label class="small">Mic
+        <input type="checkbox" id="mic" />
+      </label>
+    </div>
+
+    <div class="info-row">
+      <div class="timer"><strong>Timer:</strong> <span id="timer">00:00</span></div>
+      <div class="connection"><strong>Connection:</strong> <span id="conn">online</span></div>
+    </div>
+
+    <section class="meter-section">
+      <canvas id="vu-meter" width="360" height="40"></canvas>
+      <div class="notice">Audio: active tab <span id="mic-label"></span></div>
+    </section>
+
+    <section class="transcript">
+      <h2>Live Transcript</h2>
+      <div id="transcript" class="transcript-box" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <button id="copy-btn" title="Copy transcript to clipboard" disabled>Copy</button>
+    <button id="export-txt-btn" disabled>Export .txt</button>
+    <button id="export-json-btn" disabled>Export .json</button>
+  </footer>
+
+  <script type="module" src="stt-providers.js"></script>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
